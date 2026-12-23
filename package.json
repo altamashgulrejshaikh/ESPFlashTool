@@ -1,0 +1,63 @@
+{
+  "name": "esp-flash-studio",
+  "private": true,
+  "version": "1.0.6",
+  "description": "ESP32 Multi-Device Flasher",
+  "main": "dist-electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev:frontend": "vite",
+    "dev:electron": "node scripts/build-electron.mjs --watch",
+    "dev:run": "electron dist-electron/main.cjs",
+    "dev": "concurrently -k -n \"Vite,Esbuild,Electron\" -c \"cyan,magenta,green\" \"npm run dev:frontend\" \"npm run dev:electron\" \"node scripts/start-electron.mjs\"",
+    "build:frontend": "tsc -b && vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run build:electron && npm run build:frontend",
+    "package": "npm run build && electron-builder",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "@radix-ui/react-checkbox": "^1.4.1",
+    "@radix-ui/react-select": "^2.4.1",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@radix-ui/react-switch": "^1.4.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "esptool-js": "^0.5.2",
+    "lucide-react": "^0.475.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/w3c-web-serial": "^1.0.7",
+    "@vitejs/plugin-react": "^6.0.4",
+    "concurrently": "^9.1.2",
+    "electron": "^34.0.2",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.25.0",
+    "oxlint": "^1.75.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~5.7.3",
+    "vite": "^8.2.0"
+  },
+  "build": {
+    "appId": "com.espflashstudio.app",
+    "productName": "ESPFlash Studio",
+    "directories": {
+      "output": "dist-package"
+    },
+    "win": {
+      "target": "portable"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ]
+  }
+}
